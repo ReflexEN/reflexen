@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  ReflexEN theme tokens.
+  Dark is the default (set via `class="dark"` on <html>). The light theme
+  swaps the same variable names. Calm ink base + a restrained warm amber accent.
+*/
+:root {
+  --c-bg: #f6f4ef; /* warm paper */
+  --c-surface: #ffffff;
+  --c-surface-2: #efece4;
+  --c-border: #e2ddd1;
+  --c-text: #1b1d22;
+  --c-muted: #6c7178;
+  --c-accent: #b9722b; /* deeper amber for contrast on light */
+  --c-accent-ink: #ffffff;
+  --c-again: #b4453d;
+  --c-good: #8a6d2f;
+  --c-easy: #3f7d63;
+}
+
+.dark {
+  --c-bg: #0e1116; /* ink */
+  --c-surface: #161a20;
+  --c-surface-2: #1e242c;
+  --c-border: #2a313b;
+  --c-text: #e9ebee;
+  --c-muted: #99a1ab;
+  --c-accent: #e0a458; /* warm amber */
+  --c-accent-ink: #1a130a;
+  --c-again: #d8756b;
+  --c-good: #e0a458;
+  --c-easy: #6fc39c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respect reduced-motion preferences globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Listening-pulse equalizer bars (signature element). */
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+/* Soft radial glow used behind the drill listening orb. */
+.listening-glow {
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--c-accent) 28%, transparent) 0%,
+    transparent 68%
+  );
+}
