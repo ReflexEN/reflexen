@@ -75,6 +75,25 @@ SRS keys in `localStorage`.
 > items, so the seed set is **31** phrases total (debates: 9, facilitating: 10,
 > idioms: 12). All 31 are included, each with 5 examples.
 
+## Languages (explanation layer)
+
+The English content is shared by everyone. Only the *explanation* layer — the
+one-line situation description and the context subtitles — is translated. All
+translations live in **`src/i18n.ts`** (Vietnamese is the canonical text and
+stays in `content.ts`).
+
+Currently enabled: **Vietnamese** and **Korean**. The Korean is a first-draft
+(machine-assisted) translation and should be reviewed by a native speaker — to
+fix any line, just edit its Korean string in `src/i18n.ts`.
+
+To **add Japanese** (or any language) later:
+1. In `src/i18n.ts`, add a `ja: "…"` entry to each context title and to every
+   phrase id.
+2. Uncomment the `{ value: "ja", label: "日本語" }` line in `LANG_OPTIONS`.
+
+Users pick their language under **Settings → Explanation language**; anything
+not yet translated falls back to Vietnamese automatically.
+
 ---
 
 ## How the pieces fit

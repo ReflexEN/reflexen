@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Rating } from "../types";
 import { DRILL_SESSION_SIZE } from "../config";
 import { getExampleMeta } from "../content";
+import { localizedPhraseContext } from "../i18n";
 import { useProgress } from "../hooks/useProgress";
 import { useSpeak } from "../hooks/useSpeak";
 import { useSettings } from "../hooks/useSettings";
@@ -225,7 +226,7 @@ export function Drill() {
                   {current.phrase.phrase}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {current.phrase.vietContext}
+                  {localizedPhraseContext(current.phrase, settings.lang)}
                 </p>
               </div>
               <button

@@ -14,6 +14,7 @@ const DEFAULT_SETTINGS: Settings = {
   accent: "en-US",
   speed: 1,
   theme: "dark", // dark default per brief
+  lang: "vi", // native-language layer; Vietnamese by default
 };
 
 type SettingsContextValue = {
@@ -29,9 +30,10 @@ function applyTheme(theme: Settings["theme"]) {
 }
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = useState<Settings>(() =>
-    readJSON<Settings>(KEYS.settings, DEFAULT_SETTINGS),
-  );
+  const [settings, setSettings] = useState<Settings>(() => ({
+    ...DEFAULT_SETTINGS,
+    ...readJSON<Partial<Settings>>(KEYS.settings, {}),
+  }));
 
   useEffect(() => {
     applyTheme(settings.theme);

@@ -1,10 +1,13 @@
 import { getContext } from "../content";
 import { useRouter } from "../router";
+import { useSettings } from "../hooks/useSettings";
+import { localizedContextTitle, localizedPhraseContext } from "../i18n";
 import { AppShell } from "../components/AppShell";
 import { ChevronRight } from "../components/Icons";
 
 export function ContextView({ id }: { id: string }) {
   const { navigate } = useRouter();
+  const { settings } = useSettings();
   const context = getContext(id);
 
   if (!context) {
@@ -21,7 +24,9 @@ export function ContextView({ id }: { id: string }) {
         <h1 className="font-display text-2xl font-semibold tracking-tight">
           {context.title}
         </h1>
-        <p className="mt-1 text-sm text-muted">{context.titleVi}</p>
+        <p className="mt-1 text-sm text-muted">
+          {localizedContextTitle(context, settings.lang)}
+        </p>
       </div>
 
       <div className="mt-6 space-y-3">
@@ -37,7 +42,7 @@ export function ContextView({ id }: { id: string }) {
                 {p.phrase}
               </span>
               <span className="mt-1 block text-sm leading-snug text-muted">
-                {p.vietContext}
+                {localizedPhraseContext(p, settings.lang)}
               </span>
             </span>
             <ChevronRight className="shrink-0 text-muted" />

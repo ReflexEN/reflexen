@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Example, Speed } from "../types";
 import { getPhrase } from "../content";
+import { localizedPhraseContext } from "../i18n";
 import { useSpeak } from "../hooks/useSpeak";
 import { useSettings } from "../hooks/useSettings";
 import { track } from "../lib/analytics";
@@ -43,7 +44,7 @@ export function PhraseDetail({ id }: { id: string }) {
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed">{phrase.coreConcept}</p>
         <p className="mt-2 rounded-lg border-l-2 border-accent bg-surface px-3 py-2 text-sm leading-relaxed text-muted">
-          {phrase.vietContext}
+          {localizedPhraseContext(phrase, settings.lang)}
         </p>
       </section>
 

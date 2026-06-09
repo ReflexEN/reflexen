@@ -1,7 +1,8 @@
 import { useSettings } from "../hooks/useSettings";
 import { AppShell } from "../components/AppShell";
 import { isSpeechSupported, speak, stopSpeaking } from "../lib/speech";
-import type { Accent, Speed, Theme } from "../types";
+import type { Accent, Speed, Theme, UiLang } from "../types";
+import { LANG_OPTIONS } from "../i18n";
 import { PlayIcon } from "../components/Icons";
 
 const SAMPLE = "Let's circle back on this after we touch base.";
@@ -18,6 +19,18 @@ export function Settings() {
   return (
     <AppShell title="Settings">
       <div className="animate-fade-up space-y-8">
+        {/* Explanation language */}
+        <Group
+          title="Explanation language"
+          hint="The language used for the situation descriptions. The English you're learning never changes."
+        >
+          <SegmentedControl<UiLang>
+            value={settings.lang}
+            onChange={(lang) => update({ lang })}
+            options={LANG_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
+          />
+        </Group>
+
         {/* Accent */}
         <Group
           title="Voice accent"

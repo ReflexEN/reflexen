@@ -1,6 +1,8 @@
 import { APP_NAME, TAGLINE } from "../config";
 import { contexts } from "../content";
 import { useProgress } from "../hooks/useProgress";
+import { useSettings } from "../hooks/useSettings";
+import { localizedContextTitle } from "../i18n";
 import { useRouter } from "../router";
 import { AppShell } from "../components/AppShell";
 import { DemandSignals } from "../components/DemandSignals";
@@ -9,6 +11,7 @@ import { ChevronRight, FlameIcon, TargetIcon } from "../components/Icons";
 export function Home() {
   const { navigate } = useRouter();
   const { progress } = useProgress();
+  const { settings } = useSettings();
 
   return (
     <AppShell showSettings>
@@ -60,7 +63,9 @@ export function Home() {
                 <span className="block font-display text-lg font-semibold">
                   {c.title}
                 </span>
-                <span className="text-sm text-muted">{c.titleVi}</span>
+                <span className="text-sm text-muted">
+                  {localizedContextTitle(c, settings.lang)}
+                </span>
               </span>
               <span className="flex items-center gap-3 text-muted">
                 <span className="text-sm tabular-nums">{c.phrases.length}</span>

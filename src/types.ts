@@ -27,10 +27,18 @@ export type Accent = "en-US" | "en-GB";
 export type Theme = "dark" | "light";
 export type Speed = 0.75 | 1;
 
+/**
+ * Native-language layer for the on-screen explanations (the situation
+ * description and context subtitles). The core English content never changes.
+ * "ja" is defined for future use; see src/i18n.ts to enable it.
+ */
+export type UiLang = "vi" | "ko" | "ja";
+
 export type Settings = {
   accent: Accent;
   speed: Speed;
   theme: Theme;
+  lang: UiLang;
 };
 
 export type Rating = "again" | "good" | "easy";
